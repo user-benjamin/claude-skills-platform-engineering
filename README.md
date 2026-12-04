@@ -17,11 +17,13 @@ A collection of [Claude Code skills](https://code.claude.com/docs/en/skills) pur
 | Presentation Maker | `/make-presentation` | Creates a complete Slidev presentation from a topic outline — slides, speaker script, diagrams, real code examples — ready to `npm run dev` |
 | Dashboard Generator | `/gen-dashboard` | Generates a Grafana dashboard (RED metrics + K8s resource panels) for a service, then opens it in your logged-in Grafana and tunes it against the live render. First browser-driven skill — needs the Claude in Chrome MCP for the visual check. |
 | Contribution Binder | `/i-love-me` | Monthly, evidence-backed record of your contributions to your team and company, crawled from whatever work systems you've connected (tracker, docs, chat, code, incidents, cost). Assembles it into a self-assessment draft at review time. Read-only; full detail stays on your machine, with an optional sanitized copy in a private repo. |
+| Break-Glass Auditor | `/audit-breakglass` | Rebuilds a privileged AWS + EKS session from CloudTrail, the EKS audit log and pod logs (including commands typed in a console pod), collecting the shortest-retention source first, then redacts secrets and writes an evidence-backed audit record. Read-only. |
 
 ## Architecture
 
 ```
 .claude/skills/              ← Claude Code slash commands
+    audit-breakglass/        ← Privileged-session audit
     explain-k8s-error/       ← Kubernetes investigation
     explain-waf/             ← WAF/ALB investigation
     gen-chart/               ← Helm/Kustomize generation
